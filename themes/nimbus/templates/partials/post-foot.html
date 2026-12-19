@@ -1,0 +1,13 @@
+<footer class="n-post-foot">
+  {% if page.taxonomies.tags | default(value=[]) %}
+  <div class="n-post-tags">
+    {% for t in page.taxonomies.tags %}<a class="n-tag" href="{{ config.base_url }}/tags/{{ t | urlencode_strict }}/">{{<icon name="tag" />}}{{ t }}</a>{% endfor %}
+  </div>
+  {% endif %}
+  {% if config.extra.CopyrightEnable | default(value=true) and 'copyright' not in page.extra.nimbus_hide | default(value=[]) %}
+    {% include "partials/copyright.html" %}
+  {% endif %}
+  <div class="n-post-actions">
+    {% if config.extra.ShareEnable | default(value=true) %}{% include "partials/share.html" %}{% endif %}
+  </div>
+</footer>

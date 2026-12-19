@@ -1,0 +1,31 @@
+{%- set doc_title = page.title ~ ' — ' ~ config.title -%}
+{%- set page_kind = 'page' -%}
+{% include "partials/header.html" %}
+<div class="n-container">
+  <div class="n-wrap" data-side="none">
+    <section class="n-main n-moments-page">
+      <header class="n-list-head n-reveal"><div class="n-kicker">说说</div><h1>{{ page.title }}</h1><p>记录生活的碎片</p></header>
+      {% set moments = load_data(path="data/moments.toml", required=false) %}
+      {% if moments and moments.items %}
+        <div class="n-moments">
+          {% for m in moments.items %}
+          <article class="n-moment n-reveal">
+            <div class="n-moment-card">
+              <div class="n-moment-head"><b>{{ config.extra.AuthorName | default(value=config.title) }}</b><time>{{ m.date }}</time></div>
+              {% if m.content %}<div class="n-moment-text">{{ m.content | safe }}</div>{% endif %}
+              {% if m.images %}<div class="n-moment-imgs n-imgs-{{ m.images | length }}" data-gallery>
+                {% for img in m.images %}<a href="{{ img }}" data-lightbox data-no-router><img src="{{ img }}" alt="" loading="lazy" decoding="async"></a>{% endfor %}
+              </div>{% endif %}
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="n-empty">{{<icon name="edit" />}}<p>还没有说说。在 data/moments.toml 添加数据即可显示。</p></div>
+      {% endif %}
+      {% if page.content | trim %}<div class="n-prose n-reveal n-moments-intro" id="n-prose">{{ page.content | safe }}</div>{% endif %}
+      {% include "partials/comments.html" %}
+    </section>
+  </div>
+</div>
+{% include "partials/footer.html" %}

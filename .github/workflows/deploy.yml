@@ -1,0 +1,66 @@
+name: 构建并部署 Nimbus 博客
+
+# 方案B：源码入仓，云端自动构建。
+# 每次 git push 到 main 后，本工作流自动：拉源码 → 构建 Zola → 生成 Pagefind 索引 → 部署到 GitHub Pages。
+on:
+  push:
+    branches: [main]
+  # 允许在 Actions 页面手动点「Run workflow」触发，方便排查。
+  workflow_dispatch:
+
+# GitHub Pages（Pages Artifacts 方式）所需的最小权限。
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 同一时刻只允许一个 Pages 部署，避免并发相互覆盖。
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出源码
+        uses: actions/checkout@v6.0.1
+
+      # 用 Zola 官方镜像构建，免去在 CI 里下载/解压二进制。
+      # 版本号与本机的 0.23.6 保持一致（getzola/github-pages 官方 action 同款镜像）。
+      - name: Zola 构建
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE":/workspace \
+            -w /workspace \
+            ghcr.io/getzola/zola:v0.23.6 \
+            build
+
+      # Docker 以 root 写入 public/，修回当前用户权限，否则 Pagefind 无法写入索引。
+      - name: 修正 public 目录权限
+        run: sudo chown -R "$(id -u):$(id -g)" public
+
+      # 用 Node 运行 Pagefind（本机构建脚本 build.sh 里的那一步）。
+      - name: 准备 Node 环境
+        uses: actions/setup-node@v7
+        with:
+          node-version: '20'
+
+      - name: 生成 Pagefind 搜索索引
+        run: npx -y pagefind --site public
+
+      - name: 上传 Pages 产物
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 部署到 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

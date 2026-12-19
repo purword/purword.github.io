@@ -1,0 +1,33 @@
+{%- set site = get_section(path="_index.md") -%}
+{%- set posts = site.pages -%}
+{%- set total_words = 0 -%}
+{%- for p in posts %}{%- set_global total_words = total_words + p.word_count -%}{%- endfor -%}
+{%- set cats = config.taxonomies | length -%}
+{%- set doc_title = page.title ~ ' — ' ~ config.title -%}
+{%- set page_kind = 'page' -%}
+{% include "partials/header.html" %}
+<div class="n-container">
+  <section class="n-stats-page">
+    <header class="n-list-head n-reveal"><div class="n-kicker">{{<icon name="chart" />}} 统计</div><h1>{{ page.title }}</h1><p>{% if page.extra.subtitle %}{{ page.extra.subtitle }}{% else %}数字背后，是每一次写作与相遇{% endif %}</p></header>
+
+    <div class="n-st-cards">
+      <div class="n-st-card n-reveal"><span class="n-st-ico">{{<icon name="edit" />}}</span><b><span>{{ posts | length }}</span><small>篇</small></b><em>文章</em></div>
+      <div class="n-st-card n-reveal"><span class="n-st-ico">{{<icon name="list" />}}</span><b><span>{{ total_words }}</span><small>字</small></b><em>总字数</em></div>
+      <div class="n-st-card n-reveal"><span class="n-st-ico">{{<icon name="folder" />}}</span><b><span>{{ cats }}</span><small>类</small></b><em>分类体系</em></div>
+      <div class="n-st-card n-reveal"><span class="n-st-ico">{{<icon name="clock" />}}</span><b><span>{{ now() | date(format='%Y') }}</span><small>年</small></b><em>当前年份</em></div>
+    </div>
+
+    <div class="n-st-grid">
+      <section class="n-st-panel n-st-wide n-reveal">
+        <header><h2>文章一览</h2><span>{{ posts | length }} 篇</span></header>
+        <div class="n-st-top">
+          {% for p in posts %}
+          <a href="{{ p.permalink }}"><span class="n-st-name">{{ p.title }}</span><b>{{ p.word_count }} 字</b></a>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+    <p class="n-st-hint">{{<icon name="info" />}} 浏览量趋势与热门排行依赖服务端数据；静态站可接入外部统计服务后补充。</p>
+  </section>
+</div>
+{% include "partials/footer.html" %}

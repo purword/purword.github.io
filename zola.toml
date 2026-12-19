@@ -1,0 +1,146 @@
+base_url = "https://purword.github.io"
+title = "Nimbus 博客"
+description = "记录、思考、与世界温柔相处"
+default_language = "zh"
+theme = "nimbus"
+compile_sass = false
+build_search_index = false
+generate_feeds = true
+feed_filenames = ["atom.xml"]
+
+taxonomies = [
+    {name = "categories"},
+    {name = "tags"},
+]
+
+[markdown]
+insert_anchor_links = "none"
+lazy_async_image = true
+external_links_target_blank = true
+
+[markdown.highlighting]
+theme = "catppuccin-mocha"
+
+[search]
+index_format = "elasticlunr_json"
+
+[extra]
+# ===== Site =====
+SiteSubtitle = "云间小记"
+SiteSince = "2024-01-01"
+Language = "zh"
+ICP = ""
+Police = ""
+FooterHtml = ""
+AuthorAvatar = ""
+AuthorName = "Nimbus"
+AuthorBio = "热爱生活，偶尔写代码。"
+GravatarMirror = "https://cravatar.cn/avatar/"
+social_links = [
+    "GitHub|https://github.com/|github",
+    "邮箱|mailto:me@example.com|email",
+    "RSS|/atom.xml|rss",
+]
+
+# ===== Appearance =====
+LayoutWidth = "fluid"
+# 亮色=sky 明亮皮肤 / 暗色=cyber 赛博霓虹皮肤，切换按钮可明显切换
+ThemeLight = "sky"
+ThemeDark = "cyber"
+ThemeFollowSystem = true
+ThemeSwitchable = true
+FontScheme = "serif"
+Radius = "md"
+Motion = "full"
+# 赛博朋克特效：rain=首页字符雨 / glitch=标题故障 / neon=霓虹描边 / decode=副标题乱码解码 / trail=鼠标拖尾
+CyberEffects = ["rain", "glitch", "neon", "decode"]
+Mourning = false
+
+# ===== Index =====
+HeroEnable = true
+HeroTitle = "给时光|以生命"
+HeroSubtitles = ["记录、思考、与世界温柔相处"]
+HeroKicker = ""
+HeroHeight = "600px"
+HeroImages = []
+ListStyle = "card"
+Pagination = "normal"
+ExcerptLength = 120
+ThumbPool = []
+TopPosts = []
+
+# ===== Post =====
+# 正文段落首行缩进两个中文字符（2em）
+IndentFirstLine = true
+PostLayout = "immersive"
+ShowWordCount = true
+ShowReadingTime = true
+TocEnable = true
+CodeLineNumbers = true
+CodeFoldLines = 30
+CopyrightEnable = true
+CopyrightText = "本文采用 CC BY-NC-SA 4.0 许可协议，转载请注明出处。"
+RewardEnable = false
+ShareEnable = true
+RelatedCount = 4
+LightboxEnable = true
+MathEnable = "auto"
+MermaidEnable = "auto"
+
+# ===== Sidebar =====
+SidebarPosition = "right"
+Widgets = ["author", "notice", "hot", "tags", "categories"]
+NoticeHtml = ""
+HotCount = 5
+CustomWidgetTitle = ""
+CustomWidgetHtml = ""
+
+# ===== 首页风格（上游新版：杂志 / 经典两种）=====
+# magazine = 杂志首页：全屏封面 + 卡片堆 + Bento 精选 + 通栏文章网格（默认，无侧栏）
+# classic  = 经典首页：Hero + 文章列表 + 侧栏
+HomeStyle = "magazine"
+# 杂志首页封面右侧叠放的最新文章卡片数量（0-5）
+CoverStackCount = 3
+
+# ===== Timeline（归档页展示样式）=====
+# vertical = 新版纵向时间线（默认，对应作者站 /timeline.html 效果）
+# classic  = 旧版按年月简单列表
+TimelineStyle = "vertical"
+
+# ===== Advanced =====
+HeadCode = """
+<script>
+var _hmt = _hmt || [];
+(function() {
+var hm = document.createElement("script");
+hm.src = "https://hm.baidu.com/hm.js?98b96580c85df427a921b92a4d75b834";
+var s = document.getElementsByTagName("script")[0];
+s.parentNode.insertBefore(hm, s);
+})();
+</script>
+"""
+FootCode = ""
+CustomCss = ""
+CustomJs = ""
+Debug = false
+menu = [
+    {title = "首页", url = "/", icon = "home"},
+    {title = "归档", url = "/archive/", icon = "calendar"},
+    {title = "分类", url = "/categories/", icon = "folder"},
+    {title = "标签", url = "/tags/", icon = "tag"},
+    {title = "关于", url = "/pages/about/", icon = "user"},
+]
+
+# ===== 音乐播放器（全站悬浮播放器 + 音乐页共用）=====
+[extra.music]
+autoplay = false
+# list = [
+#   {title = "示例曲目", artist = "示例歌手", url = "/audio/demo.mp3", cover = "/img/cover.jpg", lrc = ""},
+# ]
+
+# ===== Waline 评论（填 serverURL 后启用）=====
+[extra.waline]
+serverURL = "https://waline-ht836k8ga-psdirmqqcoms-projects.vercel.app"
+jsURL = "https://unpkg.com/@waline/client@v3/dist/waline.js"
+# 文章表情互动（点赞）：true = 默认表情；false = 关闭
+reaction = true

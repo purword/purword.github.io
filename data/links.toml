@@ -1,0 +1,10 @@
+[[links]]
+name = "Typecho"
+url = "https://typecho.org"
+avatar = "https://typecho.org/favicon.ico"
+desc = "轻量开源博客程序"
+
+[[links]]
+name = "Zola"
+url = "https://www.getzola.org"
+desc = "快速静态站点生成器"

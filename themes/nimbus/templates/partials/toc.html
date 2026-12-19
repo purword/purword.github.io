@@ -1,0 +1,13 @@
+{%- set toc = page.toc -%}
+<aside class="n-toc" id="n-toc" data-toc>
+  <div class="n-toc-in">
+    <h4 class="n-widget-title">{{<icon name="list" />}}目录</h4>
+    <nav class="n-toc-nav" id="n-toc-nav">
+      <ul>
+        {% for h in toc %}<li class="n-toc-l{{ h.level - 1 }}"><a href="#{{ h.id }}" data-toc-link="{{ h.id }}">{{ h.title }}</a></li>{% endfor %}
+      </ul>
+    </nav>
+    <div class="n-toc-progress"><i></i></div>
+  </div>
+</aside>
+<button type="button" class="n-toc-fab" data-toc-fab aria-label="目录">{{<icon name="list" />}}</button>

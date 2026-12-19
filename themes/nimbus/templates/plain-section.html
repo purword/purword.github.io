@@ -1,0 +1,12 @@
+{%- set doc_title = section.title ~ ' — ' ~ config.title -%}
+{%- set page_kind = 'page' -%}
+{% include "partials/header.html" %}
+<div class="n-container">
+  <div class="n-wrap" data-side="none">
+    <section class="n-main n-prose">
+      <header class="n-list-head n-reveal"><h1>{{ section.title }}</h1></header>
+      {{ section.content | safe }}
+    </section>
+  </div>
+</div>
+{% include "partials/footer.html" %}

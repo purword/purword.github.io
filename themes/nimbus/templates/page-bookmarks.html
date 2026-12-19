@@ -1,0 +1,38 @@
+{%- set doc_title = page.title ~ ' — ' ~ config.title -%}
+{%- set page_kind = 'page' -%}
+{% include "partials/header.html" %}
+<div class="n-container">
+  <div class="n-wrap n-wrap-full" data-side="none">
+    <section class="n-main n-bookmarks-page" data-bookmarks>
+      <header class="n-list-head n-reveal"><div class="n-kicker">{{<icon name="star" />}} 收藏夹</div><h1>{{ page.title }}</h1><p>收集常用的好用站点和工具</p></header>
+      {% set bookmarks = load_data(path="data/bookmarks.toml", required=false) %}
+      {% if bookmarks and bookmarks.groups %}
+      <div class="n-bm-bar n-reveal">
+        <nav class="n-bm-tabs" role="tablist">
+          <button type="button" class="is-on" data-bm-tab="">全部</button>
+          {% for g in bookmarks.groups %}<button type="button" data-bm-tab="{{ g.name }}">{{ g.name }}<small>{{ g.items | length }}</small></button>{% endfor %}
+        </nav>
+        <label class="n-bm-search">{{<icon name="search" />}}<input type="search" placeholder="过滤站点…" data-bm-filter></label>
+      </div>
+      {% for g in bookmarks.groups %}
+      <section class="n-bm-group" data-bm-group="{{ g.name }}">
+        <h2 class="n-bm-title">{{ g.name }}<small>{{ g.items | length }}</small></h2>
+        <div class="n-bm-grid">
+          {% for b in g.items %}
+          <a class="n-bm n-reveal" href="{{ b.url }}" target="_blank" rel="noopener" data-no-router data-bm-text="{{ b.name }} {{ b.desc | default(value='') }}">
+            <span class="n-bm-icon">{{ b.name }}</span>
+            <span class="n-bm-body"><b>{{ b.name }}</b><em>{{ b.desc | default(value=b.url) }}</em></span>
+            {{<icon name="external" class="n-bm-ext" />}}
+          </a>
+          {% endfor %}
+        </div>
+      </section>
+      {% endfor %}
+      <div class="n-empty n-bm-none" hidden>{{<icon name="search" />}}<p>没有匹配的站点。</p></div>
+      {% else %}
+      <div class="n-empty">{{<icon name="star" />}}<p>还没有收藏。在 data/bookmarks.toml 添加数据即可显示。</p></div>
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% include "partials/footer.html" %}

@@ -1,0 +1,17 @@
+# ===== Zola 构建产物 =====
+# 方案B：源码入仓，public 由 GitHub Actions 在云端重新生成，本地产物不推送
+public/
+
+# ===== 本地 Zola 可执行文件 =====
+# 52MB 二进制，云端用 Docker 镜像构建，无需入仓
+zola.exe
+
+# ===== 工作区内部数据（非站点源码）=====
+.workbuddy/
+typecho主题/
+
+# ===== 系统/编辑器临时文件 =====
+Thumbs.db
+desktop.ini
+.DS_Store
+*.swp

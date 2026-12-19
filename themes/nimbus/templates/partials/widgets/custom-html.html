@@ -1,0 +1,6 @@
+{% if config.extra.CustomWidgetHtml %}
+<section class="n-widget n-widget-custom n-reveal">
+  {% if config.extra.CustomWidgetTitle %}<h4 class="n-widget-title">{{<icon name="edit" />}}{{ config.extra.CustomWidgetTitle }}</h4>{% endif %}
+  <div class="n-widget-body">{{ config.extra.CustomWidgetHtml | safe }}</div>
+</section>
+{% endif %}

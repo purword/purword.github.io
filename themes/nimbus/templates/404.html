@@ -1,0 +1,24 @@
+{%- set doc_title = '页面不存在 — ' ~ config.title -%}
+{% include "partials/header.html" %}
+<div class="n-container">
+  <section class="n-error" id="n-error">
+    <div class="n-error-art"><img src="{{ get_url(path='img/404.svg') }}" alt="404"></div>
+    <h1 class="n-error-title">页面不见了</h1>
+    <p class="n-error-desc">你访问的地址可能已被移动或删除。试试搜索，或者看看这些文章。</p>
+    <form class="n-error-search" action="{{ config.base_url }}/search/" method="get">
+      {{<icon name="search" />}}<input type="search" name="q" placeholder="搜索文章…" required>
+      <button type="submit" class="n-btn n-btn-primary">搜索</button>
+    </form>
+    <div class="n-error-actions"><a class="n-btn" href="{{ config.base_url }}/">{{<icon name="home" />}}返回首页</a></div>
+    {% set all = get_section(path="_index.md") %}
+    {% if all.pages | length > 0 %}
+    <div class="n-error-posts">
+      <h4 class="n-section-title">{{<icon name="star" />}}随便看看</h4>
+      <ul>
+        {% for p in all.pages[:5] %}<li><a href="{{ p.permalink }}">{{<icon name="arrow-right" />}}{{ p.title }}</a></li>{% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </section>
+</div>
+{% include "partials/footer.html" %}

@@ -1,0 +1,20 @@
+{%- set doc_title = taxonomy.name ~ ' — ' ~ config.title -%}
+{% include "partials/header.html" %}
+<div class="n-container">
+  <div class="n-wrap" data-side="{{ config.extra.SidebarPosition | default(value='right') }}">
+    <section class="n-main">
+      <header class="n-list-head n-reveal">
+        <div class="n-kicker">文章</div>
+        <h1>{{ taxonomy.name | capitalize }}</h1>
+        <p>共 {{ terms | length }} 个</p>
+      </header>
+      <div class="n-tags-cloud" style="padding:var(--space-6);display:flex;flex-wrap:wrap;gap:12px">
+        {% for term in terms %}
+          <a class="n-tag" href="{{ term.permalink }}">{{ term.name }}<small>{{ term.page_count }}</small></a>
+        {% endfor %}
+      </div>
+    </section>
+    {% include "partials/sidebar.html" %}
+  </div>
+</div>
+{% include "partials/footer.html" %}

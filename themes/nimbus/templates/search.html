@@ -1,0 +1,15 @@
+{%- set doc_title = '搜索 — ' ~ config.title -%}
+{%- set page_kind = 'search' -%}
+{% include "partials/header.html" %}
+<div class="n-container">
+  <section class="n-search-page" id="n-search-page" data-pagefind-ignore>
+    <h1 class="n-search-page-title">搜索</h1>
+    <form class="n-error-search" action="{{ config.base_url }}/search/" method="get">
+      {{<icon name="search" />}}<input type="search" name="q" id="n-search-page-input" placeholder="搜索文章…" autocomplete="off" required>
+      <button type="submit" class="n-btn n-btn-primary">搜索</button>
+    </form>
+    <p class="n-search-page-status" id="n-search-page-status" hidden></p>
+    <div class="n-search-page-hits" id="n-search-page-hits" hidden></div>
+  </section>
+</div>
+{% include "partials/footer.html" %}

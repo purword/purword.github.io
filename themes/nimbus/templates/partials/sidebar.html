@@ -1,0 +1,19 @@
+{% if config.extra.SidebarPosition | default(value="right") != "none" %}
+<aside class="n-side" id="n-side">
+  <div class="n-side-sticky">
+    {% for w in config.extra.Widgets | default(value=["author","notice","hot","tags","categories"]) %}
+      {% set name = w | trim %}
+      {% if name and not (name is starting_with(pat="#")) %}
+        {% if name == "author" %}{% include "partials/widgets/author.html" %}
+        {% elif name == "notice" %}{% include "partials/widgets/notice.html" %}
+        {% elif name == "hot" %}{% include "partials/widgets/hot.html" %}
+        {% elif name == "tags" %}{% include "partials/widgets/tags.html" %}
+        {% elif name == "categories" %}{% include "partials/widgets/categories.html" %}
+        {% elif name == "site-info" %}{% include "partials/widgets/site-info.html" %}
+        {% elif name == "custom-html" %}{% include "partials/widgets/custom-html.html" %}
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+  </div>
+</aside>
+{% endif %}

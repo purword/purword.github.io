@@ -1,0 +1,61 @@
+{%- set x = config.extra -%}
+{%- set light = x.ThemeLight | default(value="sky") -%}
+{%- set dark = x.ThemeDark | default(value="dusk") -%}
+{%- set follow = x.ThemeFollowSystem | default(value=true) -%}
+{%- set switchable = x.ThemeSwitchable | default(value=true) -%}
+{%- set font = x.FontScheme | default(value="serif") -%}
+{%- set page_kind = page_kind | default(value="index") -%}
+<!DOCTYPE html>
+<html lang="{{ x.Language | default(value='zh') }}" data-theme="{{ light }}" data-radius="{{ x.Radius | default(value='md') }}" data-motion="{{ x.Motion | default(value='full') }}" data-font="{{ font }}" data-width="{{ x.LayoutWidth | default(value='fluid') }}" data-fx="{{ x.CyberEffects | default(value=[]) | join(sep=' ') }}" data-indent="{{ x.IndentFirstLine | default(value=false) }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ doc_title | default(value=config.title) }}</title>
+<script>(function(){var l={{ light | json_encode | safe }},d={{ dark | json_encode | safe }},f={{ follow | json_encode | safe }},t=null,q=/[?&]nimbus_theme=(sky|dusk|cyber)/.exec(location.search);if(q){t=q[1];try{localStorage.setItem('nimbus-theme',t)}catch(e){}}else{try{t=localStorage.getItem('nimbus-theme')}catch(e){}}if(t!=='sky'&&t!=='dusk'&&t!=='cyber'){t=(f&&matchMedia('(prefers-color-scheme: dark)').matches)?d:l}document.documentElement.dataset.theme=t;})();</script>
+<meta name="theme-color" content="#f4f7fb">
+<meta name="description" content="{{ doc_description | default(value=config.description) }}">
+{% if x.Favicon %}<link rel="icon" href="{{ x.Favicon }}">
+{% else %}<link rel="icon" href="{{ get_url(path='img/favicon.svg') }}" type="image/svg+xml">{% endif %}
+{% if font == "custom" and x.FontCustomUrl %}
+<link rel="stylesheet" href="{{ x.FontCustomUrl }}">
+<style>:root{--font-custom:{{ x.FontCustomFamily | default(value='serif') }},serif}</style>
+{% elif font == "serif" %}
+<link rel="stylesheet" href="{{ get_url(path='fonts/fonts.css') }}">
+{% endif %}
+<link rel="stylesheet" href="{{ get_url(path='css/nimbus.css') }}">
+{% if x.waline and x.waline.serverURL %}<link rel="stylesheet" href="{{ x.waline.cssURL | default(value='https://unpkg.com/@waline/client@v3/dist/waline.css') }}">{% endif %}
+<script id="n-config" type="application/json">
+{
+  "version": "1.2.0-zola",
+  "assets": {{ config.base_url | json_encode | safe }},
+  "index": {{ config.base_url | json_encode | safe }},
+  "site": {{ config.base_url | json_encode | safe }},
+  "admin": "",
+  "api": "",
+  "features": [],
+  "music": {{ x.music | default(value=false) | json_encode | safe }},
+  "live2d": null,
+  "page": {{ page_kind | json_encode | safe }},
+  "cid": 0,
+  "themes": {"light": {{ light | json_encode | safe }}, "dark": {{ dark | json_encode | safe }}, "follow": {{ follow | json_encode | safe }}, "switchable": {{ switchable | json_encode | safe }}},
+  "router": false,
+  "lightbox": {{ x.LightboxEnable | default(value=true) | json_encode | safe }},
+  "codeFold": {{ x.CodeFoldLines | default(value=30) }},
+  "codeLines": {{ x.CodeLineNumbers | default(value=true) | json_encode | safe }},
+  "math": {{ x.MathEnable | default(value='auto') | json_encode | safe }},
+  "mermaid": {{ x.MermaidEnable | default(value='auto') | json_encode | safe }},
+  "pagination": {{ x.Pagination | default(value='normal') | json_encode | safe }},
+  "debug": false,
+  "lang": {{ x.Language | default(value='zh') | json_encode | safe }},
+  "i18n": {},
+  "hasMath": {{ has_math | default(value=false) | json_encode | safe }},
+  "hasMermaid": {{ has_mermaid | default(value=false) | json_encode | safe }}
+}
+</script>
+{% if x.CustomCss %}<style>{{ x.CustomCss | safe }}</style>{% endif %}
+{{ x.HeadCode | default(value='') | safe }}
+</head>
+<body class="n-page-{{ page_kind }}" data-page="{{ page_kind }}" data-cid="0">
+<div class="n-progress" id="n-progress" aria-hidden="true"></div>
+{% include "partials/nav.html" %}
+<main id="n-main" class="n-main-wrap" data-page="{{ page_kind }}" data-cid="0" data-pagefind-body>

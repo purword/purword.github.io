@@ -1,0 +1,5 @@
+<article class="n-plain n-reveal">
+  <time class="n-plain-date">{{ item.date | default(value='') | truncate(length=10, end='') }}</time>
+  <h3><a href="{{ item.permalink }}">{{ item.title }}</a></h3>
+  <p>{{ item.description | default(value='') | truncate(length=100, end='…') }}</p>
+</article>

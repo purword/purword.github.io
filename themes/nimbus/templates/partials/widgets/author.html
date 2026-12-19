@@ -1,0 +1,23 @@
+{%- set x = config.extra -%}
+{%- set all = get_section(path="_index.md") -%}
+{%- set cats = get_taxonomy(kind="categories", required=false) -%}
+{%- set tags = get_taxonomy(kind="tags", required=false) -%}
+<section class="n-widget n-widget-author n-reveal">
+  <div class="n-author-band" aria-hidden="true"></div>
+  <div class="n-author-av"><i style="background-image:url('{{ x.AuthorAvatar | default(value='https://cravatar.cn/avatar/00000000000000000000000000000000?s=200') }}')"></i></div>
+  <div class="n-author-name">{{ x.AuthorName | default(value=config.title) }}</div>
+  {% if x.AuthorBio %}<div class="n-author-bio">{{ x.AuthorBio }}</div>{% endif %}
+  <div class="n-author-stats">
+    <a href="{{ config.base_url }}/"><b>{{ all.pages | length }}</b><span>文章</span></a>
+    <div><b>0</b><span>评论</span></div>
+    <div><b>{% if tags %}{{ tags.items | length }}{% else %}0{% endif %}</b><span>标签</span></div>
+  </div>
+  {% if x.social_links %}
+  <div class="n-author-social">
+    {% for s in x.social_links %}
+      {% set parts = s | split(pat="|") %}
+      {% if parts | length >= 2 %}<a href="{{ parts[1] }}" target="_blank" rel="noopener" title="{{ parts[0] }}" aria-label="{{ parts[0] }}" data-no-router>{{<icon name={parts[2] | default(value='link')} />}}</a>{% endif %}
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>

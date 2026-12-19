@@ -1,0 +1,17 @@
+{%- set words = page.word_count | default(value=0) -%}
+{%- set cat = page.taxonomies.categories | default(value=[]) -%}
+{%- set thumb = page.extra.thumb | default(value=get_url(path='img/thumbs/thumb-01.svg')) -%}
+<header class="n-post-head{% if page.extra.thumb or page.extra.banner %} has-banner{% endif %}">
+  {% if page.extra.thumb or page.extra.banner %}<div class="n-post-banner"><i style="background-image:url('{{ thumb }}')"></i></div>{% endif %}
+  <div class="n-post-head-in">
+    {% if cat %}<a class="n-chip" href="{{ config.base_url }}/categories/{{ cat[0] | urlencode_strict }}/">{{ cat[0] }}</a>{% endif %}
+    <h1 class="n-post-title" itemprop="headline">{{ page.title }}</h1>
+    <div class="n-post-meta">
+      <span>{{<icon name="user" />}}{{ page.extra.author | default(value=config.extra.AuthorName | default(value=config.title)) }}</span>
+      <time datetime="{{ page.date | default(value='') }}" itemprop="datePublished">{{<icon name="calendar" />}}{{ page.date | default(value='') | truncate(length=10, end='') }}</time>
+      {% if config.extra.ShowWordCount | default(value=true) %}<span>{{<icon name="edit" />}}{{ words }} 字</span>{% endif %}
+      {% if config.extra.ShowReadingTime | default(value=true) %}<span>{{<icon name="clock" />}}{{ page.reading_time }} 分钟</span>{% endif %}
+      <a href="#comments">{{<icon name="comment" />}}<span data-waline-count>0</span></a>
+    </div>
+  </div>
+</header>

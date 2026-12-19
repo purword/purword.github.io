@@ -1,0 +1,8 @@
+[[items]]
+title = "示例相册"
+cover = ""
+description = "在 data/albums.toml 中替换为你的照片"
+
+  [[items.photos]]
+  url = "/img/thumbs/thumb-01.svg"
+  caption = "示例图片"

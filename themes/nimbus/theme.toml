@@ -1,0 +1,6 @@
+name = "Nimbus"
+description = "Nimbus Typecho theme ported to Zola"
+author = "Nimbus Contributors"
+homepage = "https://github.com/underestimatedme/Nimbus"
+license = "MIT"
+version = "1.2.0-zola"

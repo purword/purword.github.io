@@ -1,0 +1,63 @@
+{%- set x = config.extra -%}
+{%- set ht = x.HeroTitle | default(value=config.title) -%}
+{%- set parts = ht | split(pat="|") -%}
+{%- set subs = x.HeroSubtitles | default(value=[config.description]) -%}
+{%- set kicker = x.HeroKicker | default(value='欢迎来到 ' ~ config.title) -%}
+{%- set images = x.HeroImages | default(value=[]) -%}
+{%- set posts = paginator.pages -%}
+{%- set stack_n = x.CoverStackCount | default(value=3) -%}
+{%- set cat_tax = get_taxonomy(kind="categories", required=false) -%}
+{%- set tag_tax = get_taxonomy(kind="tags", required=false) -%}
+{%- set post_count = x.__post_count | default(value=0) -%}
+<section class="n-cover{% if images %} has-image{% endif %}" data-hero data-cover>
+  <div class="n-cover-bg" aria-hidden="true">
+    {% if images %}<img class="n-cover-img" src="{{ images[0] }}" alt="" fetchpriority="high" decoding="async">{% endif %}
+    <i class="n-aurora n-aurora-a"></i><i class="n-aurora n-aurora-b"></i><i class="n-aurora n-aurora-c"></i>
+    <i class="n-cover-grid"></i><i class="n-cover-grain"></i>
+  </div>
+  <div class="n-container n-cover-in{% if posts | length == 0 or stack_n == 0 %} no-stack{% endif %}">
+    <div class="n-cover-copy">
+      <div class="n-cover-kicker"><i aria-hidden="true"></i><span>{{ kicker }}</span></div>
+      <h1 class="n-cover-title"><span>{{ parts[0] }}</span>{% if parts | length > 1 %}<em>{{ parts[1] }}</em>{% endif %}</h1>
+      <p class="n-cover-sub" data-typewriter="{{ subs | json_encode | safe }}"><span>{{ subs[0] }}</span><b class="n-caret" aria-hidden="true"></b></p>
+      <div class="n-cover-cta">
+        <a class="n-btn n-cover-btn n-btn-primary" href="#n-posts">{{<icon name="list" />}}{{ x.HeroPrimaryLabel | default(value='开始阅读') }}</a>
+        <a class="n-btn n-cover-btn n-cover-btn-ghost" href="{{ config.base_url }}/archive/">{{<icon name="arrow-right" />}}{{ x.HeroSecondaryLabel | default(value='随便看看') }}</a>
+      </div>
+      <ul class="n-cover-stats">
+        <li><b data-count="{{ post_count }}">{{ post_count }}</b><span>篇文章</span></li>
+        {% if cat_tax %}<li><b data-count="{{ cat_tax.items | length }}">{{ cat_tax.items | length }}</b><span>个分类</span></li>{% endif %}
+        {% if tag_tax %}<li><b data-count="{{ tag_tax.items | length }}">{{ tag_tax.items | length }}</b><span>个标签</span></li>{% endif %}
+      </ul>
+    </div>
+    {% if posts | length > 0 and stack_n > 0 %}
+    <div class="n-cover-stack" data-cover-stack aria-label="最新文章">
+      {%- set nm1 = stack_n - 1 -%}
+      {% for p in posts %}
+        {% if loop.index0 < stack_n %}
+        {%- set i = loop.index0 -%}
+        {%- set style = '--i:' ~ i ~ ';--nm1:' ~ nm1 ~ ';' -%}
+        <a class="n-stack-card" style="{{ style }}" href="{{ p.permalink }}">
+          <span class="n-stack-img" style="background-image:url('{{ p.extra.thumb | default(value=get_url(path='img/hero-default.svg')) }}')"></span>
+          <span class="n-stack-body">
+            <span class="n-stack-meta">{% if p.taxonomies.categories %}<i>{{ p.taxonomies.categories[0] }}</i>{% endif %}<time>{{ p.date | date(format='%Y.%m.%d') }}</time></span>
+            <b>{{ p.title }}</b>
+          </span>
+          {% if i == 0 %}<span class="n-stack-badge">最新</span>{% endif %}
+        </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  {% if cat_tax or tag_tax %}
+  <div class="n-marquee" aria-hidden="true">
+    <div class="n-marquee-track">
+      {% for k in [1, 2] %}
+        {% if cat_tax %}{% for c in cat_tax.items %}<a href="{{ c.permalink }}" tabindex="-1">{{<icon name="folder" />}}{{ c.name }}<small>{{ c.page_count }}</small></a>{% endfor %}{% endif %}
+        {% if tag_tax %}{% for t in tag_tax.items %}<a href="{{ t.permalink }}" tabindex="-1">{{<icon name="tag" />}}{{ t.name }}<small>{{ t.page_count }}</small></a>{% endfor %}{% endif %}
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</section>

@@ -1,0 +1,22 @@
+{%- set cat = item.taxonomies.categories | default(value=[]) -%}
+{%- set thumb = item.extra.thumb | default(value=get_url(path='img/thumbs/thumb-01.svg')) -%}
+{%- set excerpt = item.summary or item.description or '' -%}
+{%- set maxlen = config.extra.ExcerptLength | default(value=120) -%}
+<article class="n-card n-reveal">
+  <a class="n-card-img" href="{{ item.permalink }}" tabindex="-1" aria-hidden="true">
+    <img src="{{ thumb }}" alt="" decoding="async"{% if idx > 1 %} loading="lazy"{% endif %}>
+  </a>
+  <div class="n-card-body">
+    <div class="n-meta">
+      {% if cat %}<a class="n-chip" href="{{ config.base_url }}/categories/{{ cat[0] | urlencode_strict }}/">{{ cat[0] }}</a>{% endif %}
+      <time datetime="{{ item.date | default(value='') }}">{{ item.date | default(value='') | truncate(length=10, end='') }}</time>
+    </div>
+    <h3 class="n-card-title"><a href="{{ item.permalink }}">{{ item.title }}</a></h3>
+    <p class="n-card-excerpt">{{ excerpt | striptags | truncate(length=maxlen, end='…') }}</p>
+    <div class="n-card-foot">
+      <span>{{<icon name="comment" />}}<span data-waline-count data-url="{{ item.permalink }}">0</span></span>
+      {% if config.extra.ShowReadingTime | default(value=true) %}<span>{{<icon name="clock" />}}{{ item.reading_time }} 分钟</span>{% endif %}
+      <span class="n-card-more">阅读全文{{<icon name="arrow-right" />}}</span>
+    </div>
+  </div>
+</article>

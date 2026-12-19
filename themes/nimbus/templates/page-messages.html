@@ -1,0 +1,13 @@
+{%- set doc_title = page.title ~ ' — ' ~ config.title -%}
+{%- set page_kind = 'page' -%}
+{% include "partials/header.html" %}
+<div class="n-container">
+  <div class="n-wrap n-wrap-full" data-side="none">
+    <section class="n-main n-messages-page">
+      <header class="n-list-head n-reveal"><div class="n-kicker">{{<icon name="comment" />}} 留言板</div><h1>{{ page.title }}</h1></header>
+      {% if page.content | trim %}<div class="n-prose n-reveal n-messages-intro" id="n-prose">{{ page.content | safe }}</div>{% endif %}
+      {% include "partials/comments.html" %}
+    </section>
+  </div>
+</div>
+{% include "partials/footer.html" %}

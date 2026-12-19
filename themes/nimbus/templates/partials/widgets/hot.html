@@ -1,0 +1,11 @@
+{%- set all = get_section(path="_index.md") -%}
+{%- set hot_n = config.extra.HotCount | default(value=5) -%}
+{%- set posts = all.pages[:hot_n] -%}
+{% if posts | length > 0 %}
+<section class="n-widget n-widget-hot n-reveal">
+  <h4 class="n-widget-title">{{<icon name="star" />}}热门文章</h4>
+  <ul class="n-hot">
+    {% for p in posts %}<li><a href="{{ p.permalink }}"><i>{{ loop.index }}</i><span>{{ p.title }}</span></a></li>{% endfor %}
+  </ul>
+</section>
+{% endif %}

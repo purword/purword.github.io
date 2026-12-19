@@ -1,0 +1,35 @@
+{%- set doc_title = page.title ~ ' — ' ~ config.title -%}
+{%- set page_kind = 'page' -%}
+{%- set music_cfg = config.extra.music | default(value=false) -%}
+{%- set playlist = music_cfg.list | default(value=[]) if music_cfg else [] -%}
+{% include "partials/header.html" %}
+<div class="n-container">
+  <section class="n-music-page" data-music-page>
+    <header class="n-list-head n-reveal"><div class="n-kicker">{{<icon name="music" />}} 音乐</div><h1>{{ page.title }}</h1>{% if page.extra.subtitle %}<p>{{ page.extra.subtitle }}</p>{% endif %}</header>
+    {% if playlist | length == 0 %}
+      <div class="n-empty">{{<icon name="info" />}}<p>还没有开启音乐播放器。请在 zola.toml 的 [extra] 中配置 playlist。</p></div>
+    {% else %}
+    <div class="n-mp">
+      <div class="n-mp-stage">
+        <div class="n-mp-vinyl"><div class="n-mp-disc"><i class="n-mp-cover" data-mp-cover></i></div><span class="n-mp-arm" aria-hidden="true"></span></div>
+        <canvas class="n-mp-viz" data-mp-viz aria-hidden="true"></canvas>
+      </div>
+      <div class="n-mp-side">
+        <div class="n-mp-meta"><h2 data-mp-title>加载中…</h2><p data-mp-artist></p></div>
+        <div class="n-mp-lrc" data-mp-lrc aria-live="off"></div>
+        <div class="n-mp-seekrow"><span data-mp-cur>0:00</span><input type="range" min="0" max="1000" value="0" data-mp-seek aria-label="播放进度"><span data-mp-dur>0:00</span></div>
+        <div class="n-mp-ctrl">
+          <button type="button" data-mp-prev aria-label="上一首">{{<icon name="skip-back" />}}</button>
+          <button type="button" class="n-mp-main" data-mp-toggle aria-label="播放 / 暂停">{{<icon name="play" class="n-ico-play" />}}{{<icon name="pause" class="n-ico-pause" />}}</button>
+          <button type="button" data-mp-next aria-label="下一首">{{<icon name="skip-forward" />}}</button>
+          <label class="n-mp-vol">{{<icon name="volume" />}}<input type="range" min="0" max="100" value="80" data-mp-vol aria-label="音量"></label>
+        </div>
+      </div>
+    </div>
+    <ol class="n-mp-list" data-mp-list>
+      {% for t in playlist %}<li data-mp-item data-title="{{ t.title }}" data-artist="{{ t.artist | default(value='') }}" data-url="{{ t.url }}" data-cover="{{ t.cover | default(value='') }}" data-lrc="{{ t.lrc | default(value='') }}">{{ t.title }} — {{ t.artist | default(value='') }}</li>{% endfor %}
+    </ol>
+    {% endif %}
+  </section>
+</div>
+{% include "partials/footer.html" %}

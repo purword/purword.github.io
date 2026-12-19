@@ -1,0 +1,23 @@
+{%- set page_kind = 'post' -%}
+{%- set show_toc = config.extra.TocEnable | default(value=true) and page.toc | length >= 2 -%}
+{%- set side_pos = config.extra.SidebarPosition | default(value='right') -%}
+{%- set tri = show_toc and side_pos != 'none' -%}
+{%- set doc_title = page.title ~ ' — ' ~ config.title -%}
+{%- set nav_solid = not (page.extra.thumb or page.extra.banner) -%}
+{% include "partials/header.html" %}
+{% if page.extra.thumb or page.extra.banner %}{% include "partials/post-hero.html" %}{% endif %}
+<div class="n-container">
+  <div class="n-wrap n-wrap-post" data-side="{% if show_toc %}toc{% else %}{{ side_pos }}{% endif %}"{% if tri %} data-layout="tri"{% endif %}>
+    <article class="n-post n-main" id="n-post" itemscope itemtype="https://schema.org/BlogPosting">
+      {% if not (page.extra.thumb or page.extra.banner) %}{% include "partials/post-head.html" %}{% endif %}
+      <div class="n-prose" id="n-prose" itemprop="articleBody">{{ page.content | safe }}</div>
+      {% include "partials/post-foot.html" %}
+      {% include "partials/adjacent.html" %}
+      {% include "partials/related.html" %}
+      {% include "partials/comments.html" %}
+    </article>
+    {% if show_toc %}{% include "partials/toc.html" %}{% endif %}
+    {% if not show_toc or tri %}{% include "partials/sidebar.html" %}{% endif %}
+  </div>
+</div>
+{% include "partials/footer.html" %}

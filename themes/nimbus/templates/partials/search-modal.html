@@ -1,0 +1,11 @@
+<dialog class="n-modal n-search" id="n-search" data-search aria-label="搜索">
+  <div class="n-modal-in">
+    <form class="n-search-form" action="{{ config.base_url }}/search/" method="get" data-search-form>
+      {{<icon name="search" class="n-search-ico" />}}
+      <input class="n-search-input" type="search" name="q" placeholder="搜索文章…" autocomplete="off" required data-search-input>
+      <button type="button" class="n-icon-btn n-search-close" data-search-close aria-label="关闭">{{<icon name="close" />}}</button>
+    </form>
+    <div class="n-search-results" data-search-results hidden></div>
+    <div class="n-search-hint"><span><kbd>Enter</kbd> 搜索</span><span><kbd>Esc</kbd> 关闭</span></div>
+  </div>
+</dialog>

@@ -1,0 +1,5 @@
+<div class="n-copyright">
+  <div class="n-copyright-row"><span>本文作者</span><em>{{ page.extra.author | default(value=config.extra.AuthorName | default(value=config.title)) }}</em></div>
+  <div class="n-copyright-row"><span>本文链接</span><em><a href="{{ page.permalink }}">{{ page.permalink }}</a></em></div>
+  <div class="n-copyright-row"><span>版权声明</span><em>{{ config.extra.CopyrightText | default(value='本文采用 CC BY-NC-SA 4.0 许可协议，转载请注明出处。') }}</em></div>
+</div>

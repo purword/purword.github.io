@@ -1,0 +1,26 @@
+{%- set limit = config.extra.RelatedCount | default(value=4) -%}
+{%- set pool = get_section(path="_index.md") -%}
+{%- set tags = page.taxonomies.tags | default(value=[]) -%}
+{%- set cats = page.taxonomies.categories | default(value=[]) -%}
+{%- set_global items = [] -%}
+{%- for c in pool.pages -%}
+  {%- if items | length < limit and c.permalink != page.permalink -%}
+    {%- set_global hit = false -%}
+    {%- for t in tags -%}{%- if t in (c.taxonomies.tags | default(value=[])) -%}{%- set_global hit = true -%}{%- endif -%}{%- endfor -%}
+    {%- for cat in cats -%}{%- if cat in (c.taxonomies.categories | default(value=[])) -%}{%- set_global hit = true -%}{%- endif -%}{%- endfor -%}
+    {%- if hit -%}{%- set_global items = [...items, c] -%}{%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{% if items | length > 0 %}
+<section class="n-related n-reveal">
+  <h4 class="n-section-title">{{<icon name="star" />}}相关文章</h4>
+  <div class="n-related-grid">
+    {% for r in items %}
+    <a class="n-related-item" href="{{ r.permalink }}">
+      <i style="background-image:url('{{ r.extra.thumb | default(value=get_url(path='img/thumbs/thumb-01.svg')) }}')"></i>
+      <span><b>{{ r.title }}</b><time>{{ r.date | default(value='') | truncate(length=10, end='') }}</time></span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

@@ -1,0 +1,14 @@
+{%- set style = config.extra.ListStyle | default(value="card") -%}
+{%- if style not in ["card", "grid", "plain"] -%}{%- set style = "card" -%}{%- endif -%}
+<div class="n-list n-list-{{ style }}" id="n-list" data-list data-style="{{ style }}">
+{% if pages and pages | length > 0 %}
+  {% for item in pages %}
+    {% set idx = loop.index %}
+    {% if style == "grid" %}{% include "partials/post-grid.html" %}
+    {% elif style == "plain" %}{% include "partials/post-plain.html" %}
+    {% else %}{% include "partials/post-card.html" %}{% endif %}
+  {% endfor %}
+{% else %}
+  <div class="n-empty">{{<icon name="info" />}}<p>这里还没有文章。</p></div>
+{% endif %}
+</div>

@@ -1,0 +1,16 @@
+{% if page.higher or page.lower %}
+<nav class="n-adjacent n-reveal" aria-label="上一篇 / 下一篇">
+  {% if page.higher %}
+  <a class="n-adj n-adj-prev" href="{{ page.higher.permalink }}">
+    <i style="background-image:url('{{  page.higher.extra.thumb | default(value=get_url(path='img/thumbs/thumb-01.svg'))  }}')"></i>
+    <span class="n-adj-in"><small>{{<icon name="arrow-left" />}}上一篇</small><b>{{ page.higher.title }}</b></span>
+  </a>
+  {% else %}<div class="n-adj n-adj-empty"></div>{% endif %}
+  {% if page.lower %}
+  <a class="n-adj n-adj-next" href="{{ page.lower.permalink }}">
+    <i style="background-image:url('{{  page.lower.extra.thumb | default(value=get_url(path='img/thumbs/thumb-01.svg'))  }}')"></i>
+    <span class="n-adj-in"><small>下一篇{{<icon name="arrow-right" />}}</small><b>{{ page.lower.title }}</b></span>
+  </a>
+  {% else %}<div class="n-adj n-adj-empty"></div>{% endif %}
+</nav>
+{% endif %}

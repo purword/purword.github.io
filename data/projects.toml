@@ -1,0 +1,6 @@
+[[items]]
+name = "Nimbus for Zola"
+description = "Typecho Nimbus 主题的 Zola 移植版"
+tags = ["Zola", "Tera", "静态博客"]
+url = "https://github.com/underestimatedme/Typecho-Nimbus"
+repo = "https://github.com/underestimatedme/Typecho-Nimbus"

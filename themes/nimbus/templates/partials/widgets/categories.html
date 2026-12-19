@@ -1,0 +1,9 @@
+{%- set tax = get_taxonomy(kind="categories", required=false) -%}
+{% if tax and tax.items | length > 0 %}
+<section class="n-widget n-widget-cats n-reveal">
+  <h4 class="n-widget-title">{{<icon name="folder" />}}分类</h4>
+  <ul class="n-cats">
+    {% for c in tax.items %}<li><a href="{{ c.permalink }}"><span>{{ c.name }}</span><i>{{ c.page_count }}</i></a></li>{% endfor %}
+  </ul>
+</section>
+{% endif %}

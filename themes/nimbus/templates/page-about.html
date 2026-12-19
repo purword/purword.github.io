@@ -1,0 +1,32 @@
+{%- set x = config.extra -%}
+{%- set owner = x.AuthorName | default(value=config.title) -%}
+{%- set avatar = x.AuthorAvatar | default(value='') -%}
+{%- set bio = x.AuthorBio | default(value='') -%}
+{%- set doc_title = page.title ~ ' — ' ~ config.title -%}
+{%- set page_kind = 'page' -%}
+{% include "partials/header.html" %}
+<div class="n-container">
+  <div class="n-wrap" data-side="none">
+    <section class="n-main n-about">
+      <header class="n-about-head n-reveal">
+        <div class="n-about-av"><i style="background-image:url('{{ avatar }}')"></i></div>
+        <h1 class="n-about-name">{{ owner }}</h1>
+        {% if bio %}<p class="n-about-bio">{{ bio }}</p>{% endif %}
+        {% set social = x.social_links | default(value=[]) %}
+        {% if social %}
+        <div class="n-about-social">
+          {% for line in social %}
+            {% set p = line | split(pat='|') %}
+            {% if p | length >= 2 %}
+            <a class="n-btn n-btn-sm" href="{{ p[1] }}" target="_blank" rel="noopener" data-no-router>{{<icon name={p[2] | default(value='link')} />}}{{ p[0] }}</a>
+            {% endif %}
+          {% endfor %}
+        </div>
+        {% endif %}
+      </header>
+      <div class="n-prose n-reveal" id="n-prose">{{ page.content | safe }}</div>
+      {% include "partials/comments.html" %}
+    </section>
+  </div>
+</div>
+{% include "partials/footer.html" %}

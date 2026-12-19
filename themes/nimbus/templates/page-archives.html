@@ -1,0 +1,44 @@
+{%- set site = get_section(path="_index.md") -%}
+{%- set posts = site.pages -%}
+{%- set doc_title = page.title ~ ' — ' ~ config.title -%}
+{%- set page_kind = 'page' -%}
+{% include "partials/header.html" %}
+<div class="n-container">
+  <div class="n-wrap" data-side="none">
+    <section class="n-main n-archives">
+      <header class="n-list-head n-reveal"><div class="n-kicker">归档</div><h1>{{ page.title }}</h1><p>共 {{ posts | length }} 篇文章</p></header>
+      {% if page.content | trim %}<div class="n-prose n-reveal" style="margin-bottom:var(--space-6)">{{ page.content | safe }}</div>{% endif %}
+      <div class="n-timeline">
+        {%- set_global cur_year = '' -%}
+        {%- set_global cur_month = '' -%}
+        {%- set_global opened_month = false -%}
+        {%- set_global opened_year = false -%}
+        {% for p in posts %}
+          {%- set y = p.date | date(format='%Y') -%}
+          {%- set m = p.date | date(format='%-m') -%}
+          {% if y != cur_year %}
+            {% if opened_month %}</ul></div>{% endif %}
+            {% if opened_year %}</section>{% endif %}
+            {%- set_global cur_year = y -%}
+            {%- set_global cur_month = '' -%}
+            {%- set_global opened_month = false -%}
+            {%- set_global opened_year = true -%}
+          <section class="n-year n-reveal"><h2 class="n-year-title"><span>{{ y }}</span></h2>
+          {% endif %}
+          {% if m != cur_month %}
+            {% if opened_month %}</ul></div>{% endif %}
+            {%- set_global cur_month = m -%}
+            {%- set_global opened_month = true -%}
+          <div class="n-month"><h3 class="n-month-title">{{ m }} 月</h3><ul>
+          {% endif %}
+              <li><time>{{ p.date | date(format='%d') }}</time><a href="{{ p.permalink }}">{{ p.title }}</a></li>
+        {% endfor %}
+        {% if opened_month %}</ul></div>{% endif %}
+        {% if opened_year %}</section>{% endif %}
+        {% if posts | length == 0 %}<div class="n-empty">{{<icon name="info" />}}<p>还没有文章。</p></div>{% endif %}
+      </div>
+      {% include "partials/comments.html" %}
+    </section>
+  </div>
+</div>
+{% include "partials/footer.html" %}

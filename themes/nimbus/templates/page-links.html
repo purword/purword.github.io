@@ -1,0 +1,33 @@
+{%- set doc_title = page.title ~ ' — ' ~ config.title -%}
+{%- set page_kind = 'page' -%}
+{% include "partials/header.html" %}
+<div class="n-container">
+  <div class="n-wrap" data-side="none">
+    <section class="n-main n-links-page">
+      <header class="n-list-head n-reveal"><div class="n-kicker">友链</div><h1>{{ page.title }}</h1></header>
+      {% set data = load_data(path="data/links.toml", required=false) %}
+      {% set links = data.links | default(value=[]) if data else [] %}
+      {% set inline = page.extra.links | default(value=false) %}
+      {% if inline %}{% set links = inline %}{% endif %}
+      {% if links | length > 0 %}
+        <p class="n-links-count">共 {{ links | length }} 位朋友</p>
+      {% endif %}
+      {% if links | length > 0 %}
+      <div class="n-links">
+        {% for l in links %}
+        <a class="n-link-card n-reveal" href="{{ l.url }}" target="_blank" rel="noopener" data-no-router>
+          <span class="n-link-av">{% if l.avatar %}<img src="{{ l.avatar }}" alt="" loading="lazy" onerror="this.remove()">{% endif %}</span>
+          <span class="n-link-body"><b>{{ l.name }}</b><em>{{ l.desc | default(value=l.url) }}</em></span>
+          {{<icon name="external" class="n-link-ext" />}}
+        </a>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="n-empty n-reveal">{{<icon name="link" />}}<p>还没有友链。在 data/links.toml 或本页 [extra] 的 links 字段填入数据即可。</p></div>
+      {% endif %}
+      {% if page.content | trim %}<div class="n-prose n-reveal n-links-intro" id="n-prose">{{ page.content | safe }}</div>{% endif %}
+      {% include "partials/comments.html" %}
+    </section>
+  </div>
+</div>
+{% include "partials/footer.html" %}

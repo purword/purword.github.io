@@ -1,0 +1,15 @@
+{%- set doc_title = term.name ~ ' — ' ~ config.title -%}
+{% include "partials/header.html" %}
+<div class="n-container">
+  <div class="n-wrap" data-side="{{ config.extra.SidebarPosition | default(value='right') }}">
+    <section class="n-main">
+      {% set list_kicker = taxonomy.name %}{% set list_title = term.name %}
+      {% set list_desc = '共 ' ~ term.pages | length ~ ' 篇文章' %}
+      {% include "partials/list-head.html" %}
+      {% set pages = term.pages %}{% include "partials/post-list.html" %}
+      {% include "partials/pagination.html" %}
+    </section>
+    {% include "partials/sidebar.html" %}
+  </div>
+</div>
+{% include "partials/footer.html" %}

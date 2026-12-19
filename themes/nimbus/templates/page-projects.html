@@ -1,0 +1,35 @@
+{%- set doc_title = page.title ~ ' — ' ~ config.title -%}
+{%- set page_kind = 'page' -%}
+{% include "partials/header.html" %}
+<div class="n-container">
+  <div class="n-wrap n-wrap-full" data-side="none">
+    <section class="n-main n-projects-page">
+      <header class="n-list-head n-reveal"><div class="n-kicker">{{<icon name="edit" />}} 项目</div><h1>{{ page.title }}</h1><p>从零到一，用代码构建的每一份作品</p></header>
+      {% set projects = load_data(path="data/projects.toml", required=false) %}
+      {% if projects and projects.items %}
+      <div class="n-projects">
+        {% for p in projects.items %}
+        <article class="n-project n-reveal">
+          <div class="n-project-cover"{% if p.cover %} data-has-cover{% endif %}>
+            {% if p.cover %}<img src="{{ p.cover }}" alt="" loading="lazy" decoding="async">{% else %}<span>{{ p.name }}</span>{% endif %}
+          </div>
+          <div class="n-project-body">
+            <h3>{{ p.name }}</h3>
+            {% if p.description %}<p>{{ p.description }}</p>{% endif %}
+            {% if p.tags %}<div class="n-project-tags">{% for t in p.tags %}<span>{{ t }}</span>{% endfor %}</div>{% endif %}
+            <div class="n-project-links">
+              {% if p.url %}<a class="n-btn n-btn-sm n-btn-primary" href="{{ p.url }}" target="_blank" rel="noopener" data-no-router>{{<icon name="external" />}}访问</a>{% endif %}
+              {% if p.repo %}<a class="n-btn n-btn-sm" href="{{ p.repo }}" target="_blank" rel="noopener" data-no-router>{{<icon name="github" />}}源码</a>{% endif %}
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="n-empty">{{<icon name="edit" />}}<p>还没有项目。在 data/projects.toml 添加数据即可显示。</p></div>
+      {% endif %}
+      {% if page.content | trim %}<div class="n-prose n-reveal" id="n-prose" style="margin-top:var(--space-6)">{{ page.content | safe }}</div>{% endif %}
+    </section>
+  </div>
+</div>
+{% include "partials/footer.html" %}

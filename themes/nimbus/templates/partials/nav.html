@@ -1,0 +1,29 @@
+{%- set x = config.extra -%}
+{%- set nav_path = current_path | default(value='') -%}
+{%- set home = config.base_url ~ '/' -%}
+{%- set logo_text = x.LogoText | default(value=config.title) -%}
+{%- set items = x.menu | default(value=[]) -%}
+{%- set switchable = x.ThemeSwitchable | default(value=true) -%}
+{%- set logo_image = x.LogoImage | default(value='') -%}
+<header class="n-nav{% if nav_solid | default(value=true) %} n-nav-solid{% endif %}" id="n-nav" data-nav>
+  <div class="n-container n-nav-in">
+    {{<render_logo home={home} logo_text={logo_text} logo_image={logo_image} cls="n-logo" />}}
+    <nav class="n-nav-menu" aria-label="主导航">{{<render_menu items={items} current_path={nav_path} cls="n-menu" />}}</nav>
+    {{<render_acts switchable={switchable} />}}
+  </div>
+</header>
+<div class="n-nav-float" data-nav-float aria-hidden="true">
+  {{<render_logo home={home} logo_text={logo_text} logo_image={logo_image} cls="n-logo n-logo-sm" />}}
+  <nav class="n-nav-menu">{{<render_menu items={items} current_path={nav_path} cls="n-menu" />}}</nav>
+  {{<render_acts switchable={switchable} />}}
+</div>
+<dialog class="n-drawer" id="n-drawer" data-drawer aria-label="菜单">
+  <div class="n-drawer-in">
+    <div class="n-drawer-head">{{<render_logo home={home} logo_text={logo_text} logo_image={logo_image} cls="n-logo n-logo-sm" />}}<button type="button" class="n-icon-btn" data-drawer-close aria-label="关闭">{{<icon name="close" />}}</button></div>
+    {{<render_menu items={items} current_path={nav_path} cls="n-drawer-menu" />}}
+    <div class="n-drawer-foot">
+      <button type="button" class="n-btn" data-search-open>{{<icon name="search" />}} 搜索</button>
+      {% if switchable %}<button type="button" class="n-btn" data-theme-toggle>{{<icon name="moon" class="n-ico-moon" />}}{{<icon name="sun" class="n-ico-sun" />}} 亮暗切换</button>{% endif %}
+    </div>
+  </div>
+</dialog>

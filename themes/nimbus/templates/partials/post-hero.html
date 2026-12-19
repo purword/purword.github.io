@@ -1,0 +1,15 @@
+{% set thumb =  page.extra.thumb | default(value=get_url(path='img/thumbs/thumb-01.svg'))  %}
+<header class="n-hero n-post-hero" data-hero style="--hero-h: {{ config.extra.HeroHeight | default(value='600px') }}">
+  <div class="n-hero-bg" style="background-image:url('{{ thumb }}')"></div>
+  <div class="n-hero-in">
+    <div class="n-post-head-in">
+      <h1 class="n-post-title" itemprop="headline">{{ page.title }}</h1>
+      <div class="n-post-meta">
+        <time datetime="{{ page.date | default(value='') }}">{{<icon name="calendar" />}}{{ page.date | default(value='') | truncate(length=10, end='') }}</time>
+        {% if config.extra.ShowWordCount | default(value=true) %}<span>{{<icon name="edit" />}}{{ page.word_count }} 字</span>{% endif %}
+        {% if config.extra.ShowReadingTime | default(value=true) %}<span>{{<icon name="clock" />}}{{ page.reading_time }} 分钟</span>{% endif %}
+      </div>
+    </div>
+  </div>
+  <svg class="n-hero-wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C240,80 480,0 720,30 C960,60 1200,10 1440,40 L1440,70 L0,70 Z"/></svg>
+</header>

@@ -1,0 +1,80 @@
+{%- set site = get_section(path="_index.md") -%}
+{%- set posts = site.pages -%}
+{%- set tstyle = config.extra.TimelineStyle | default(value='vertical') -%}
+{%- set doc_title = section.title ~ ' — ' ~ config.title -%}
+{%- set page_kind = 'page' -%}
+{% include "partials/header.html" %}
+<div class="n-container">
+  {% if tstyle == 'vertical' %}
+  <section class="n-timeline-page">
+    <header class="n-list-head n-reveal"><div class="n-kicker">{{<icon name="clock" />}} 归档</div><h1>{{ section.title }}</h1><p>时光河流 · 共 {{ posts | length }} 篇内容</p></header>
+    {% if section.content | trim %}<div class="n-prose n-reveal" style="margin-bottom:var(--space-6)">{{ section.content | safe }}</div>{% endif %}
+    {% if posts | length == 0 %}
+      <div class="n-empty">{{<icon name="info" />}}<p>还没有内容。</p></div>
+    {% else %}
+    <div class="n-tl-filter n-reveal" role="group" aria-label="筛选">
+      <button type="button" class="is-on" data-tl-filter="all">全部<small>{{ posts | length }}</small></button>
+      <button type="button" data-tl-filter="post">{{<icon name="edit" />}}文章<small>{{ posts | length }}</small></button>
+      <button type="button" data-tl-filter="tutorial">{{<icon name="list" />}}教程<small>0</small></button>
+      <button type="button" data-tl-filter="project">{{<icon name="briefcase" />}}项目<small>0</small></button>
+    </div>
+    <div class="n-tl" data-river>
+      <span class="n-tl-spine" aria-hidden="true"><i data-tl-fill></i></span>
+      {%- set_global last_year = '' -%}
+      {%- set_global opened = false -%}
+      {% for p in posts %}
+        {%- set y = p.date | date(format='%Y') -%}
+        {% if y != last_year %}
+          {% if opened %}</ol></section>{% endif %}
+          <section class="n-tl-year">
+            <h2 class="n-tl-year-head"><span>{{ y }}</span><small><b>0</b> 项</small></h2>
+            <ol class="n-tl-list">
+          {%- set_global last_year = y -%}{%- set_global opened = true -%}
+        {% endif %}
+        {%- set kind = p.extra.kind | default(value='post') -%}
+        <li class="n-tl-item is-left n-reveal is-{{ kind }}" data-type="{{ kind }}">
+          <span class="n-tl-dot" aria-hidden="true"></span>
+          <time class="n-tl-date" datetime="{{ p.date | date(format='%Y-%m-%d') }}"><b>{{ p.date | date(format='%m.%d') }}</b><span>{{ p.date | date(format='%H:%M') }}</span></time>
+          <a class="n-tl-card" href="{{ p.permalink }}">
+            {% if p.extra.thumb %}<span class="n-tl-thumb" style="background-image:url('{{ p.extra.thumb }}')"></span>{% endif %}
+            <span class="n-tl-body">
+              {% if p.extra.kicker %}<span class="n-tl-kind">{{<icon name="list" />}}{{ p.extra.kicker }}</span>{% endif %}
+              <b>{{ p.title }}</b>
+              {% if p.summary %}<em>{{ p.summary | safe }}</em>{% endif %}
+              <span class="n-tl-meta">
+                {% if p.taxonomies.categories %}<span class="n-chip">{{ p.taxonomies.categories[0] }}</span>{% endif %}
+                <span class="n-tl-go">{{<icon name="arrow-right" />}}</span>
+              </span>
+            </span>
+          </a>
+        </li>
+      {% endfor %}
+      {% if opened %}</ol></section>{% endif %}
+      <div class="n-tl-end"><span>{{<icon name="check" />}}</span></div>
+    </div>
+    {% endif %}
+  </section>
+  {% else %}
+  <div class="n-wrap" data-side="none">
+    <section class="n-main n-archives">
+      <header class="n-list-head n-reveal"><div class="n-kicker">归档</div><h1>{{ section.title }}</h1><p>共 {{ posts | length }} 篇文章</p></header>
+      {% if section.content | trim %}<div class="n-prose n-reveal" style="margin-bottom:var(--space-6)">{{ section.content | safe }}</div>{% endif %}
+      <div class="n-timeline">
+        {%- set_global cur_year = '' -%}
+        {%- set_global opened_year = false -%}
+        {% for p in posts %}
+          {%- set y = p.date | date(format='%Y') -%}
+          {% if y != cur_year %}
+            {% if opened_year %}</section>{% endif %}
+            <section class="n-year"><h2 class="n-year-title">{{ y }}</h2>
+            {%- set_global cur_year = y -%}{%- set_global opened_year = true -%}
+          {% endif %}
+          <div class="n-timeline-item"><time datetime="{{ p.date | date(format='%Y-%m-%d') }}">{{ p.date | date(format='%m-%d') }}</time><a href="{{ p.permalink }}">{{ p.title }}</a></div>
+        {% endfor %}
+        {% if opened_year %}</section>{% endif %}
+      </div>
+    </section>
+  </div>
+  {% endif %}
+</div>
+{% include "partials/footer.html" %}

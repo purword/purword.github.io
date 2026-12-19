@@ -1,0 +1,6 @@
+{% if config.extra.NoticeHtml %}
+<section class="n-widget n-widget-notice n-reveal">
+  <h4 class="n-widget-title">{{<icon name="info" />}}公告</h4>
+  <div class="n-widget-body n-notice">{{ config.extra.NoticeHtml | safe }}</div>
+</section>
+{% endif %}

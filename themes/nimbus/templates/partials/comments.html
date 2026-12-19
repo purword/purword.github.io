@@ -1,0 +1,21 @@
+{%- set w = config.extra.waline | default(value={}) -%}
+<section class="n-comments" id="comments">
+  <div class="n-comments-head">
+    <h3 class="n-section-title">{{<icon name="comment" />}}评论</h3>
+  </div>
+  {% if w.serverURL %}
+  <div id="waline"></div>
+  <script type="module">
+    import { init } from '{{ w.jsURL | default(value='https://unpkg.com/@waline/client@v3/dist/waline.js') }}';
+    init({
+      el: '#waline',
+      serverURL: '{{ w.serverURL }}',
+      path: location.pathname,
+      {% if w.reaction | default(value=false) %}reaction: true,{% endif %}
+      locale: { placeholder: '说点什么…（支持 Markdown）' }
+    });
+  </script>
+  {% else %}
+  <div class="n-comments-empty">{{<icon name="smile" />}}<p>评论功能待配置：请在 zola.toml 的 [extra.waline] 中填写 serverURL。</p></div>
+  {% endif %}
+</section>

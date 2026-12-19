@@ -1,0 +1,29 @@
+{%- set doc_title = page.title ~ ' — ' ~ config.title -%}
+{%- set page_kind = 'page' -%}
+{% include "partials/header.html" %}
+<div class="n-container">
+  <div class="n-wrap n-wrap-full" data-side="none">
+    <section class="n-main n-albums-page">
+      <header class="n-list-head n-reveal"><div class="n-kicker">相册</div><h1>{{ page.title }}</h1><p>用照片记录时光</p></header>
+      {% set albums = load_data(path="data/albums.toml", required=false) %}
+      {% if albums and albums.items %}
+        <div class="n-albums">
+          {% for a in albums.items %}
+          <article class="n-album n-reveal" data-album="{{ a.title }}">
+            <i class="n-album-cover" style="background-image:url('{{ a.cover | default(value='') }}')"></i>
+            <span class="n-album-stack" aria-hidden="true"></span>
+            <span class="n-album-in"><b>{{ a.title }}</b><small>{{ a.description | default(value='') }}</small></span>
+            {% if a.photos %}<div class="n-photos" data-gallery>
+              {% for p in a.photos %}<figure class="n-photo"><a href="{{ p.url }}" data-lightbox data-no-router><img src="{{ p.url }}" alt="{{ p.caption | default(value='') }}" loading="lazy" decoding="async"></a></figure>{% endfor %}
+            </div>{% endif %}
+          </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="n-empty">{{<icon name="image" />}}<p>还没有相册。在 data/albums.toml 添加数据即可显示。</p></div>
+      {% endif %}
+      {% if page.content | trim %}<div class="n-prose n-reveal" id="n-prose" style="margin-top:var(--space-6)">{{ page.content | safe }}</div>{% endif %}
+    </section>
+  </div>
+</div>
+{% include "partials/footer.html" %}

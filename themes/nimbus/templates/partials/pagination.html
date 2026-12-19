@@ -1,0 +1,20 @@
+{% if paginator and paginator.number_pagers > 1 %}
+{% set mode = config.extra.Pagination | default(value="normal") %}
+{% if mode == "normal" %}
+<nav class="n-pagination" aria-label="分页">
+  {% if paginator.previous %}<a class="n-page-prev" href="{{ paginator.previous }}">‹</a>{% endif %}
+  {% for i in range(start=1, end=paginator.number_pagers + 1) %}
+    {% if i == paginator.current_index %}<span class="is-current">{{ i }}</span>
+    {% elif i == 1 or i == paginator.number_pagers or (i >= paginator.current_index - 2 and i <= paginator.current_index + 2) %}
+      <a href="{{ paginator.base_url }}{% if i > 1 %}{{ i }}/{% endif %}">{{ i }}</a>
+    {% elif i == 2 or i == paginator.number_pagers - 1 %}<span>…</span>{% endif %}
+  {% endfor %}
+  {% if paginator.next %}<a class="n-page-next" href="{{ paginator.next }}">›</a>{% endif %}
+</nav>
+{% else %}
+<div class="n-load-wrap" data-load-wrap>
+  {% if paginator.next %}<button type="button" class="n-btn n-load-more" data-load-more data-next="{{ paginator.next }}"{% if mode == 'infinite' %} data-infinite{% endif %}>加载更多</button>
+  {% else %}<span class="n-load-end">没有更多了</span>{% endif %}
+</div>
+{% endif %}
+{% endif %}

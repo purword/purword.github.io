@@ -1,0 +1,40 @@
+{%- set is_front = paginator and paginator.current_index <= 1 -%}
+{%- set home_style = config.extra.HomeStyle | default(value='magazine') -%}
+{%- set magazine = is_front and home_style == 'magazine' -%}
+{%- set all = get_section(path="_index.md") -%}
+{%- set_global post_count = all.pages | length -%}
+{%- set doc_title = config.title ~ (' — ' ~ config.extra.SiteSubtitle if config.extra.SiteSubtitle else '') -%}
+{% include "partials/header.html" %}
+{% if magazine %}{% include "partials/home-cover.html" %}
+{% elif is_front and config.extra.HeroEnable | default(value=true) %}
+  <section class="n-hero" data-hero style="--hero-h: {{ config.extra.HeroHeight | default(value='600px') }}">
+    {% set images = config.extra.HeroImages | default(value=[]) %}
+    <div class="n-hero-bg" style="background-image:url('{% if images %}{{ images[0] }}{% else %}{{ get_url(path='img/hero-default.svg') }}{% endif %}')"></div>
+    <i class="n-orb n-orb-a" aria-hidden="true"></i><i class="n-orb n-orb-b" aria-hidden="true"></i>
+    <div class="n-hero-in">
+      {% if config.extra.HeroKicker %}<div class="n-hero-kicker"><i aria-hidden="true"></i><span>{{ config.extra.HeroKicker }}</span></div>{% endif %}
+      {% set ht = config.extra.HeroTitle | default(value=config.title) %}
+      {% set parts = ht | split(pat="|") %}
+      <h1 class="n-hero-title"><span>{{ parts[0] }}</span>{% if parts | length > 1 %}<em>{{ parts[1] }}</em>{% endif %}</h1>
+      {% set subs = config.extra.HeroSubtitles | default(value=[config.description]) %}
+      <p class="n-hero-sub" data-typewriter="{{ subs | json_encode | safe }}"><span>{{ subs[0] }}</span><b class="n-caret" aria-hidden="true"></b></p>
+    </div>
+    <a class="n-hero-down" href="#n-main" aria-label="向下滚动"></a>
+    <svg class="n-hero-wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C240,80 480,0 720,30 C960,60 1200,10 1440,40 L1440,70 L0,70 Z"/></svg>
+  </section>
+{% endif %}
+<div class="n-container">
+  {% if magazine %}
+    {% include "partials/home-bento.html" %}
+    {% include "partials/home-posts-head.html" %}
+  {% endif %}
+  <div class="n-wrap{% if magazine %} n-wrap-magazine{% endif %}" data-side="{% if magazine %}none{% else %}{{ config.extra.SidebarPosition | default(value='right') }}{% endif %}">
+    <section class="n-main">
+      {% if not is_front %}{% set list_kicker = '文章' %}{% set list_title = '所有文章' %}{% set list_desc = '' %}{% include "partials/list-head.html" %}{% endif %}
+      {% set pages = paginator.pages %}{% include "partials/post-list.html" %}
+      {% include "partials/pagination.html" %}
+    </section>
+    {% if not magazine %}{% include "partials/sidebar.html" %}{% endif %}
+  </div>
+</div>
+{% include "partials/footer.html" %}

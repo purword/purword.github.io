@@ -1,0 +1,15 @@
+{%- set doc_title = section.title ~ ' — ' ~ config.title -%}
+{% include "partials/header.html" %}
+<div class="n-container">
+  <div class="n-wrap" data-side="{{ config.extra.SidebarPosition | default(value='right') }}">
+    <section class="n-main">
+      {% set list_kicker = '归档' %}{% set list_title = section.title %}{% set list_desc = section.description | default(value='') %}
+      {% include "partials/list-head.html" %}
+      {% if section.content %}<div class="n-prose">{{ section.content | safe }}</div>{% endif %}
+      {% set pages = section.pages %}{% include "partials/post-list.html" %}
+      {% include "partials/pagination.html" %}
+    </section>
+    {% include "partials/sidebar.html" %}
+  </div>
+</div>
+{% include "partials/footer.html" %}
