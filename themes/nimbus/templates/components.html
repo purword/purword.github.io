@@ -80,3 +80,49 @@
   <button type="button" class="n-icon-btn n-drawer-open" data-drawer-open aria-label="打开菜单">{{<icon name="menu" />}}</button>
 </div>
 {% endcomponent render_acts %}
+
+{# ---------------------------------------------------------------------------
+   内容短代码（Typecho [tip]/[collapse]/... 的 Tera2 组件版）
+   全局注册、无需 import。无 body 用 {{ <名 参数="值" /> }}；
+   有 body 用 {% <名 参数="值"> %}正文{% </名> %}。
+   body 统一走 markdown 过滤器：既保证正文 Markdown 生效，也保证嵌套时能渲染。
+   CSS 类名与 JS 行为沿用 static/css/components/shortcode.css + shortcode.js。
+   --------------------------------------------------------------------------- #}
+
+{% component tip(type="info") %}
+<div class="n-sc-tip is-{{ type }}" role="note">{%- if type == "success" -%}{{<icon name="check" class="n-sc-tip-ico" />}}{%- else -%}{{<icon name="info" class="n-sc-tip-ico" />}}{%- endif -%}<div class="n-sc-tip-body">{{ body | markdown | safe }}</div></div>
+{% endcomponent tip %}
+
+{% component collapse(title="展开查看", open=false) %}
+<details class="n-sc-collapse"{% if open %} open{% endif %}><summary>{{ title }}{{<icon name="chevron-down" class="n-sc-caret" />}}</summary><div class="n-sc-collapse-body">{{ body | markdown | safe }}</div></details>
+{% endcomponent collapse %}
+
+{% component tab(title="标签") %}
+<div class="n-sc-tab-panel" data-title="{{ title }}">{{ body | markdown | safe }}</div>
+{% endcomponent tab %}
+
+{% component tabs() %}
+<div class="n-sc-tabs" data-tabs><div class="n-sc-tabs-nav" role="tablist">{%- for p in body | split(pat='data-title="') -%}{%- if loop.index0 > 0 -%}<button type="button" role="tab" aria-selected="{% if loop.index0 == 1 %}true{% else %}false{% endif %}"{% if loop.index0 == 1 %} class="is-on"{% endif %}>{{ p | split(pat='"') | first }}</button>{%- endif -%}{%- endfor -%}</div>{{ body | safe }}</div>
+{% endcomponent tabs %}
+
+{% component button(url="", type="primary") %}
+{%- if url -%}<a class="n-btn n-sc-btn {% if type == "ghost" %}n-btn-ghost{% else %}n-btn-primary{% endif %}" href="{{ url }}"{% if url is starting_with(pat="http") %} target="_blank" rel="noopener"{% endif %}>{{ body | trim }}{%- if url is starting_with(pat="http") -%}{{<icon name="arrow-right" />}}{%- endif -%}</a>{%- else -%}<span class="n-btn n-sc-btn {% if type == "ghost" %}n-btn-ghost{% else %}n-btn-primary{% endif %}">{{ body | trim }}</span>{%- endif -%}
+{% endcomponent button %}
+
+{% component video(src="", poster="") %}
+{%- if src is starting_with(pat="http") or src is starting_with(pat="/") -%}<video class="n-sc-video" controls preload="metadata" playsinline src="{{ src }}"{% if poster %} poster="{{ poster }}"{% endif %}></video>{%- endif -%}
+{% endcomponent video %}
+
+{% component bilibili(bv="", page=1) %}
+{%- if bv -%}<div class="n-sc-embed"><iframe src="https://player.bilibili.com/player.html?bvid={{ bv }}&amp;page={{ page }}&amp;high_quality=1&amp;autoplay=0" loading="lazy" allowfullscreen referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-presentation" title="Bilibili"></iframe></div>{%- endif -%}
+{% endcomponent bilibili %}
+
+{% component github(repo="") %}
+{%- if repo -%}<a class="n-sc-gh" href="https://github.com/{{ repo }}" target="_blank" rel="noopener" data-gh-repo="{{ repo }}" data-no-router>{{<icon name="github" class="n-sc-gh-ico" />}}<span class="n-sc-gh-body"><b>{{ repo }}</b><em data-gh-desc>GitHub 仓库</em><span class="n-sc-gh-meta"><span data-gh-lang></span><span>{{<icon name="star" />}}<i data-gh-stars>—</i></span><span>{{<icon name="share" />}}<i data-gh-forks>—</i></span></span></span></a>{%- endif -%}
+{% endcomponent github %}
+
+{# 静态站无登录态与评论审核，原 [hide] 的访问控制语义无法实现。
+   这里降级为原生 <details> 折叠：内容仍在 HTML 中，切勿放真正敏感信息。 #}
+{% component hide() %}
+<details class="n-sc-collapse n-sc-hide-spoiler"><summary>{{<icon name="lock" class="n-sc-hide-ico" />}}<span>点击展开（原「评论后可见」）</span>{{<icon name="chevron-down" class="n-sc-caret" />}}</summary><div class="n-sc-collapse-body"><div class="n-sc-hide-tip">{{<icon name="info" />}}静态站点无法校验评论，此处仅做视觉折叠</div>{{ body | markdown | safe }}</div></details>
+{% endcomponent hide %}

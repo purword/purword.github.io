@@ -7,7 +7,7 @@
   <section class="n-music-page" data-music-page>
     <header class="n-list-head n-reveal"><div class="n-kicker">{{<icon name="music" />}} 音乐</div><h1>{{ page.title }}</h1>{% if page.extra.subtitle %}<p>{{ page.extra.subtitle }}</p>{% endif %}</header>
     {% if playlist | length == 0 %}
-      <div class="n-empty">{{<icon name="info" />}}<p>还没有开启音乐播放器。请在 zola.toml 的 [extra] 中配置 playlist。</p></div>
+      <div class="n-empty">{{<icon name="info" />}}<p>还没有开启音乐播放器。请在 zola.toml 的 [extra.music] 中配置 list。</p></div>
     {% else %}
     <div class="n-mp">
       <div class="n-mp-stage">

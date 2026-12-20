@@ -34,7 +34,7 @@
   "api": "",
   "features": [],
   "music": {{ x.music | default(value=false) | json_encode | safe }},
-  "live2d": null,
+  "live2d": {% set ld = x.live2d | default(value=false) %}{% if ld.enable | default(value=false) %}{{ ld | json_encode | safe }}{% else %}null{% endif %},
   "page": {{ page_kind | json_encode | safe }},
   "cid": 0,
   "themes": {"light": {{ light | json_encode | safe }}, "dark": {{ dark | json_encode | safe }}, "follow": {{ follow | json_encode | safe }}, "switchable": {{ switchable | json_encode | safe }}},

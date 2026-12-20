@@ -9,6 +9,9 @@ zola.exe
 # ===== 工作区内部数据（非站点源码）=====
 .workbuddy/
 typecho主题/
+.panel-quarantine/
+# 面板本地配置含本机绝对路径（background.image_light），不入库
+.zola-panel.toml
 
 # ===== 系统/编辑器临时文件 =====
 Thumbs.db

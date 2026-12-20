@@ -1,8 +1,8 @@
 [[links]]
-name = "Typecho"
-url = "https://typecho.org"
-avatar = "https://typecho.org/favicon.ico"
-desc = "轻量开源博客程序"
+name = "FutureWC"
+url = "https://futurewc.github.io"
+avatar = "/uploads/feng.jpg"
+desc = "所有意义都是事后追加的。"
 
 [[links]]
 name = "Zola"

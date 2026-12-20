@@ -4,8 +4,13 @@ slug = "about"
 aliases = ["/about/"]
 description = "关于这个站点"
 template = "page-about.html"
+draft = false
 
 [extra]
+
+[taxonomies]
+categories = []
+tags = []
 +++
 
 ## 关于本站
@@ -16,5 +21,5 @@ template = "page-about.html"
 
 ### 联系方式
 
-- 邮箱：me@example.com
-- GitHub：[github.com/](https://github.com/)
+- 邮箱：psdirm@qq.com
+- GitHub：[purword](https://github.com/purword)

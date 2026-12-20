@@ -1,7 +1,15 @@
 [[items]]
+date = "2026-12-20"
+content = "完成zola博客管理面板0.4.0的开发。"
+
+[[items]]
 date = "2026-12-18"
 content = "Nimbus 主题移植到 Zola，页面模板选择功能已就绪。"
 
 [[items]]
 date = "2026-12-17"
 content = "开始整理静态博客的迁移方案。"
+
+[[items]]
+date = "2026-12-20"
+content = "完成zola博客管理面板0.4.0的开发。"

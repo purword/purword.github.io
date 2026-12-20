@@ -1,44 +1,46 @@
 base_url = "https://purword.github.io"
-title = "Nimbus 博客"
-description = "记录、思考、与世界温柔相处"
-default_language = "zh"
-theme = "nimbus"
-compile_sass = false
-build_search_index = false
-generate_feeds = true
-feed_filenames = ["atom.xml"]
+title = "君.Blog"
+description = "于时间长河中留下生活的锚点"
+default_language = "zh"                   # 默认语言，影响日期格式与多语言模板
+theme = "nimbus"                          # 启用的主题目录名（对应 themes/nimbus）
+compile_sass = false                      # 是否编译 sass/ 下的 SCSS；本主题用现成 CSS，故关闭
+build_search_index = false                # 是否生成 Zola 内置索引；本主题走 Pagefind，故关闭
+generate_feeds = true                     # 是否生成 RSS/Atom 订阅
+feed_filenames = ["atom.xml"]             # 订阅文件名
 
+# 分类与标签：先在这里声明，文章 front matter 里的 categories/tags 才会生效
 taxonomies = [
     {name = "categories"},
     {name = "tags"},
 ]
 
+# ===== Markdown 渲染行为 =====
 [markdown]
-insert_anchor_links = "none"
-lazy_async_image = true
-external_links_target_blank = true
+insert_anchor_links = "none"        # 标题是否自动加锚点链接
+lazy_async_image = true             # 图片懒加载 + 异步解码
+external_links_target_blank = true  # 站外链接自动新窗口打开
 
 [markdown.highlighting]
-theme = "catppuccin-mocha"
+theme = "catppuccin-mocha"          # 代码高亮配色方案
 
+# ===== 搜索索引格式（本主题实际用 Pagefind，此段保留兼容）=====
 [search]
 index_format = "elasticlunr_json"
 
 [extra]
-# ===== Site =====
-SiteSubtitle = "云间小记"
-SiteSince = "2024-01-01"
+SiteSubtitle = "梅花香自苦寒来"
+SiteSince = "2026-12-20"
 Language = "zh"
 ICP = ""
 Police = ""
 FooterHtml = ""
-AuthorAvatar = ""
-AuthorName = "Nimbus"
-AuthorBio = "热爱生活，偶尔写代码。"
+AuthorAvatar = "/uploads/avatar-jun.jpg"
+AuthorName = "Purword"
+AuthorBio = "梅花香自苦寒来"
 GravatarMirror = "https://cravatar.cn/avatar/"
 social_links = [
-    "GitHub|https://github.com/|github",
-    "邮箱|mailto:me@example.com|email",
+    "GitHub|https://github.com/purword|github",
+    "邮箱|mailto:psdirm@qq.com|email",
     "RSS|/atom.xml|rss",
 ]
 
@@ -59,7 +61,7 @@ Mourning = false
 # ===== Index =====
 HeroEnable = true
 HeroTitle = "给时光|以生命"
-HeroSubtitles = ["记录、思考、与世界温柔相处"]
+HeroSubtitles = ["梅花香自苦寒来"]
 HeroKicker = ""
 HeroHeight = "600px"
 HeroImages = []
@@ -125,22 +127,40 @@ CustomJs = ""
 Debug = false
 menu = [
     {title = "首页", url = "/", icon = "home"},
-    {title = "归档", url = "/archive/", icon = "calendar"},
+    {title = "归档", url = "/pages/timeline/", icon = "calendar"},
     {title = "分类", url = "/categories/", icon = "folder"},
     {title = "标签", url = "/tags/", icon = "tag"},
-    {title = "关于", url = "/pages/about/", icon = "user"},
+    {title = "关于", url = "/pages/about/", icon = "user"}, { title = "音乐", url = "/pages/music/", icon = "music" },
 ]
 
 # ===== 音乐播放器（全站悬浮播放器 + 音乐页共用）=====
 [extra.music]
 autoplay = false
-# list = [
-#   {title = "示例曲目", artist = "示例歌手", url = "/audio/demo.mp3", cover = "/img/cover.jpg", lrc = ""},
-# ]
+# 取消下面 list 的注释即可启用；url 必须以 http(s):// 或 / 开头
+ list = [
+   {title = "稻香", artist = "周杰伦", url = "https://example.com/audio/daoxiang.mp3", cover = "https://example.com/img/daoxiang.jpg", lrc = ""},
+#   {title = "晴天", artist = "周杰伦", url = "https://example.com/audio/qingtian.mp3", cover = "https://example.com/img/qingtian.jpg", lrc = ""},
+ ]
+# 也可改用 Meting 接口拉歌单（二选一，启用后忽略上面的 list）：
+ source = "meting"
+ meting = [
+# 	"https://api.example.com/meting?server=netease&type=playlist&id=歌单ID",
+ 	"https://api.injahow.cn/meting/?server=tencent&type=playlist&id=9824825971",
+# 	"https://api.example.com/meting?server=kugou&type=playlist&id=歌单ID",
+# 	"https://api.example.com/meting?server=baidu&type=playlist&id=歌单ID",
+# 	"https://api.example.com/meting?server=kuwo&type=playlist&id=歌单ID",
+ 	]
+
+# ===== Live2D 看板娘（enable=true 时加载 script 指定的挂件脚本）=====
+# 主题只负责加载挂件；形象、台词、按钮由挂件自身配置决定（详见主题使用手册）
+[extra.live2d]
+enable = true
+script = "/live2d/dist/autoload.js"
+mobile = false   # true = 手机端也显示；false = 仅桌面端
 
 # ===== Waline 评论（填 serverURL 后启用）=====
 [extra.waline]
-serverURL = "https://waline-ht836k8ga-psdirmqqcoms-projects.vercel.app"
+serverURL = "https://waline-zola.purword.kz.ci"
 jsURL = "https://unpkg.com/@waline/client@v3/dist/waline.js"
 # 文章表情互动（点赞）：true = 默认表情；false = 关闭
 reaction = true
