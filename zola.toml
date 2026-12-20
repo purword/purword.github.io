@@ -130,7 +130,7 @@ menu = [
     {title = "归档", url = "/pages/timeline/", icon = "calendar"},
     {title = "分类", url = "/categories/", icon = "folder"},
     {title = "标签", url = "/tags/", icon = "tag"},
-    {title = "关于", url = "/pages/about/", icon = "user"}, { title = "音乐", url = "/pages/music/", icon = "music" },
+    {title = "关于", url = "/pages/about/", icon = "user"}, { title = "友链", url = "/pages/links/", icon = "link" },
 ]
 
 # ===== 音乐播放器（全站悬浮播放器 + 音乐页共用）=====
@@ -145,7 +145,7 @@ autoplay = false
  source = "meting"
  meting = [
 # 	"https://api.example.com/meting?server=netease&type=playlist&id=歌单ID",
- 	"https://api.injahow.cn/meting/?server=tencent&type=playlist&id=9824825971",
+ 	"https://meting.purword.kz.ci/api?server=tencent&type=playlist&id=9824825971",
 # 	"https://api.example.com/meting?server=kugou&type=playlist&id=歌单ID",
 # 	"https://api.example.com/meting?server=baidu&type=playlist&id=歌单ID",
 # 	"https://api.example.com/meting?server=kuwo&type=playlist&id=歌单ID",

@@ -1,8 +1,11 @@
 [[items]]
-title = "示例相册"
-cover = ""
+title = "相册007"
+cover = "/uploads/【哲风壁纸】古风人物-定仙游.jpg"
 description = "在 data/albums.toml 中替换为你的照片"
 
   [[items.photos]]
-  url = "/img/thumbs/thumb-01.svg"
-  caption = "示例图片"
+  url = "/uploads/【哲风壁纸】3D动画-修仙.jpg"
+  caption = "图片01"
+  [[items.photos]]
+  url = "/uploads/【哲风壁纸】古风人物-定仙游.jpg"
+  caption = "图片01"
